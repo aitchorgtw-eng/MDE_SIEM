@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康台灣深耕計畫 - 智慧醫療資安防禦升級企劃</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Healthcare Trust & Tech Security (Deep Navy, Slate Blue, Teal, Soft Gray background) -->
+    <!-- Application Structure Plan: 
+         This SPA acts as an interactive proposal dashboard for a Regional Hospital applying for the "Healthy Taiwan" grant. 
+         Structure:
+         1. Consultant Greeting: Persona "計畫通" introduces the dashboard and asks a guiding question.
+         2. Executive Summary: High-level overview of the A3 application mode and core objectives.
+         3. Strategic Alignment: Maps the tech (MDE + FortiSIEM) to the project's Domain 3 (Smart Healthcare).
+         4. Architecture & Action Plan: Interactive CSS-based diagram explaining the defense layers.
+         5. Expected KPIs & Budget: Data visualizations (Chart.js) demonstrating ROI, resilience enhancement, and fund allocation.
+         Rationale: Evaluators and hospital management need to quickly grasp the "Why", "What", and "Expected Results". A dashboard format makes complex cybersecurity concepts digestible and directly ties them to government KPIs. -->
+    <!-- Visualization & Content Choices: 
+         - Goal: Inform on strategic fit -> Method: Clean text cards with distinct typography -> Justification: Ensures policy alignment is readable.
+         - Goal: Explain Architecture -> Method: Interactive HTML/Tailwind grid diagram (NO SVG) -> Justification: Visually demonstrates the synergy between MDE and FortiSIEM without complex graphics.
+         - Goal: Compare Expected Benefits -> Method: Grouped Bar Chart (Chart.js) -> Justification: Shows the dramatic drop in response time (MTTR/MTTD), directly proving "Enhanced Resilience".
+         - Goal: Show Resource Allocation -> Method: Doughnut Chart (Chart.js) -> Justification: Clearly displays budget distribution according to grant guidelines (Capital vs. Operating expenses).
+         - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body { background-color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 350px; }
+        }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom scrollbar for clean look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Persona Assistant Header -->
+    <div class="bg-indigo-900 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-teal-400 flex items-center justify-center text-indigo-900 font-bold text-xl shadow-inner border-2 border-white">
+                    通
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold">計畫通 顧問</h1>
+                    <p class="text-sm text-indigo-200">專業計畫書建構系統</p>
+                </div>
+            </div>
+            <div class="bg-indigo-800/50 p-3 rounded-lg border border-indigo-700 max-w-2xl text-sm leading-relaxed">
+                您好，我是計畫通。針對貴院（地區醫院）提報「健康台灣深耕計畫」，導入 MDE 與 FortiSIEM 的構想極具戰略眼光。我已將其轉化為具備數據支持的視覺化提案架構。
+                <br><span class="text-teal-300 font-semibold mt-1 inline-block">▶ 請問目前貴院在「硬體設備」與「軟體授權」的預算配置比例，是否有初步的想法呢？</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto p-4 md:p-6 lg:p-8 space-y-8">
+
+        <!-- Title Section -->
+        <header class="text-center space-y-3 py-6 fade-in">
+            <div class="inline-block bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm font-semibold mb-2">
+                A3 申請模式 (地區醫院獨立申請)
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+                建構高韌性智慧醫療防禦網
+            </h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                基於「健康台灣深耕計畫 (114-118年)」，以資安為智慧醫療之母，導入端點防禦與日誌監控，確保患者數據隱私，全面提升地區醫院營運韌性。
+            </p>
+        </header>
+
+        <!-- Top Overview Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-in" style="animation-delay: 0.1s;">
+            <!-- Policy Alignment Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col h-full">
+                <div class="text-2xl mb-3 text-indigo-600">&#128203;</div>
+                <h3 class="text-xl font-bold mb-2">政策契合度</h3>
+                <p class="text-sm text-slate-600 mb-4 flex-grow">
+                    精準對接計畫<strong class="text-slate-800">「範疇三：導入智慧科技醫療」</strong>。在發展AI與數位轉型的同時，將資訊安全視為必要之基礎建設，達成「醫療數據共享和安全」之目標。
+                </p>
+                <div class="bg-slate-50 p-3 rounded text-xs font-mono text-slate-500 border-l-4 border-indigo-400">
+                    依據：114-118年徵求說明書<br>指標：提升醫療機構韌性
+                </div>
+            </div>
+
+            <!-- Core Objectives Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col h-full">
+                <div class="text-2xl mb-3 text-teal-600">&#127919;</div>
+                <h3 class="text-xl font-bold mb-2">SMART 目標設定</h3>
+                <ul class="text-sm text-slate-600 space-y-2 flex-grow">
+                    <li class="flex items-start"><span class="text-teal-500 mr-2">&#10004;</span> 114年底前完成全院 100% 端點防護 (MDE) 部署。</li>
+                    <li class="flex items-start"><span class="text-teal-500 mr-2">&#10004;</span> 115年中旬完成 FortiSIEM 整合，實現 24/7 日誌集中監控。</li>
+                    <li class="flex items-start"><span class="text-teal-500 mr-2">&#10004;</span> 異常事件平均偵測時間 (MTTD) 縮短 80% 以上。</li>
+                </ul>
+            </div>
+
+            <!-- Risk Management Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col h-full">
+                <div class="text-2xl mb-3 text-rose-600">&#9888;&#65039;</div>
+                <h3 class="text-xl font-bold mb-2">風險與挑戰管理</h3>
+                <p class="text-sm text-slate-600 mb-4 flex-grow">
+                    針對地區醫院 IT 人力短缺問題，選擇自動化程度高、具備 AI 輔助分析的 MDE 與 SIEM 系統，降低維運門檻，並編列「人事培訓費」進行內部賦能。
+                </p>
+            </div>
+        </div>
+
+        <!-- Architecture & Solution Design -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden fade-in" style="animation-delay: 0.2s;">
+            <div class="bg-slate-50 border-b border-slate-200 p-6">
+                <h3 class="text-2xl font-bold text-slate-800">雙重防禦行動方案架構</h3>
+                <p class="text-sm text-slate-500 mt-1">點擊下方防禦層級，檢視技術細節與預期效益</p>
+            </div>
+            
+            <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Interactive CSS Architecture Diagram -->
+                <div class="space-y-4">
+                    <button onclick="updateTechDetail('mde')" class="w-full text-left group focus:outline-none">
+                        <div class="border-2 border-indigo-200 hover:border-indigo-500 bg-indigo-50 hover:bg-indigo-100 rounded-lg p-4 transition-all duration-300 relative overflow-hidden">
+                            <div class="absolute right-[-10px] top-[-10px] text-6xl text-indigo-900/10">&#128187;</div>
+                            <h4 class="font-bold text-indigo-800 text-lg flex items-center">
+                                <span class="bg-indigo-600 text-white text-xs px-2 py-1 rounded mr-3">第一道防線</span>
+                                Microsoft MDE (端點防禦)
+                            </h4>
+                            <p class="text-sm text-slate-600 mt-2">部署於護理車、診療室電腦、醫療儀器主機。主動阻擋勒索軟體與惡意程式。</p>
+                        </div>
+                    </button>
+
+                    <div class="flex justify-center text-slate-400 text-2xl font-bold">
+                        &#8681; 日誌與告警連動 &#8681;
+                    </div>
+
+                    <button onclick="updateTechDetail('siem')" class="w-full text-left group focus:outline-none">
+                        <div class="border-2 border-teal-200 hover:border-teal-500 bg-teal-50 hover:bg-teal-100 rounded-lg p-4 transition-all duration-300 relative overflow-hidden">
+                            <div class="absolute right-[-10px] top-[-10px] text-6xl text-teal-900/10">&#128269;</div>
+                            <h4 class="font-bold text-teal-800 text-lg flex items-center">
+                                <span class="bg-teal-600 text-white text-xs px-2 py-1 rounded mr-3">大腦中樞</span>
+                                FortiSIEM (日誌與事件管理)
+                            </h4>
+                            <p class="text-sm text-slate-600 mt-2">彙整全院網路設備、防火牆、MDE 數據，進行跨維度關聯分析，及早發現潛伏威脅。</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Dynamic Content Display -->
+                <div id="tech-detail-panel" class="bg-slate-800 text-white rounded-xl p-6 h-full flex flex-col justify-center shadow-inner relative overflow-hidden">
+                    <!-- Decorative element -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-bl-full pointer-events-none"></div>
+                    
+                    <h4 id="panel-title" class="text-2xl font-bold text-teal-400 mb-4 border-b border-slate-600 pb-2">請選擇左側防禦架構</h4>
+                    <p id="panel-desc" class="text-slate-300 leading-relaxed mb-6">
+                        點擊「第一道防線」或「大腦中樞」以檢視其在健康台灣計畫中的具體對應效益與執行內容。
+                    </p>
+                    <ul id="panel-list" class="space-y-3 text-sm text-slate-400">
+                        <!-- Dynamic list items -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Visualizations: KPIs and Budget -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 fade-in" style="animation-delay: 0.3s;">
+            
+            <!-- KPI Chart Section -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <h3 class="text-lg font-bold text-slate-800 mb-1">評估指標：提升醫療機構韌性</h3>
+                <p class="text-xs text-slate-500 mb-6">預估導入系統前後，面對資安威脅的反應時間變化 (單位：小時)</p>
+                <div class="chart-container">
+                    <canvas id="kpiChart"></canvas>
+                </div>
+                <div class="mt-4 text-sm text-slate-600 bg-slate-50 p-3 rounded text-center">
+                    透過自動化阻擋與集中監控，能有效防止未授權存取敏感醫療數據，達成合規與保護隱私之目的。
+                </div>
+            </div>
+
+            <!-- Budget Chart Section -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <div class="flex justify-between items-center mb-1">
+                    <h3 class="text-lg font-bold text-slate-800">預估資源分配 (第1-2年)</h3>
+                    <select id="budgetYear" onchange="updateBudgetChart()" class="text-sm border border-slate-300 rounded px-2 py-1 bg-white text-slate-700 outline-none focus:border-teal-500">
+                        <option value="year1">114年度 (建置期)</option>
+                        <option value="year2">115年度 (優化期)</option>
+                    </select>
+                </div>
+                <p class="text-xs text-slate-500 mb-6">符合健康台灣計畫經費支用標準 (經常門與資本門)</p>
+                <div class="chart-container">
+                    <canvas id="budgetChart"></canvas>
+                </div>
+                 <div class="mt-4 flex justify-center gap-4 text-xs font-semibold">
+                    <span class="text-indigo-600 px-2 py-1 bg-indigo-50 rounded">資本門 (設備)</span>
+                    <span class="text-teal-600 px-2 py-1 bg-teal-50 rounded">經常門 (業務/人事)</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm">
+        <p>本企劃原型依據「健康台灣深耕計畫(114-118年)」徵求說明書與相關函示生成。</p>
+        <p class="mt-1">Designed for A3 Regional Hospital Application Strategy by 計畫通</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Storage for dynamic content
+        const techDetails = {
+            mde: {
+                title: "Microsoft MDE (端點防護)",
+                desc: "醫療場域的端點（如行動護理車、醫師診間電腦）是遭受攻擊的首要目標。MDE 透過行為分析阻擋零時差攻擊，符合「擴大科技投資降低工作負荷」之精神，免去傳統防毒軟體頻繁掃描影響醫療系統效能的問題。",
+                list: [
+                    "&#128304; 防止未授權存取：鎖定異常程序，保護 HIS 系統連線。",
+                    "&#128200; 自動調查與回應：減輕地區醫院資訊人員 60% 警報疲勞。",
+                    "&#127973; 無縫接軌現有架構：相容 Windows 醫療環境，部署快速。"
+                ],
+                color: "text-indigo-400"
+            },
+            siem: {
+                title: "FortiSIEM (日誌監控)",
+                desc: "醫療機構韌性建立在「可視性」之上。FortiSIEM 能統整全院網路、防火牆與 MDE 數據，透過機器學習建立醫療行為基準線，精準找出潛伏威脅，是實踐「智慧醫院發展」的資安基石。",
+                list: [
+                    "&#128269; 跨維度關聯分析：偵測異常的電子病歷 (EMR) 存取行為。",
+                    "&#9881;&#65039; 合規性報表產出：自動產出符合衛福部稽核要求之報表。",
+                    "&#128680; 早期預警機制：在勒索軟體擴散前，於網路層即時告警並連動阻斷。"
+                ],
+                color: "text-teal-400"
+            }
+        };
+
+        // UI Interaction Logic
+        function updateTechDetail(techKey) {
+            const data = techDetails[techKey];
+            const panel = document.getElementById('tech-detail-panel');
+            const title = document.getElementById('panel-title');
+            const desc = document.getElementById('panel-desc');
+            const list = document.getElementById('panel-list');
+
+            // Simple transition effect
+            panel.style.opacity = '0.5';
+            setTimeout(() => {
+                title.innerHTML = data.title;
+                title.className = `text-2xl font-bold mb-4 border-b border-slate-600 pb-2 ${data.color}`;
+                desc.innerHTML = data.desc;
+                
+                list.innerHTML = '';
+                data.list.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = item;
+                    li.className = "flex items-center gap-2";
+                    list.appendChild(li);
+                });
+                panel.style.opacity = '1';
+            }, 150);
+        }
+
+        // Initialize Charts when DOM is fully loaded
+        document.addEventListener("DOMContentLoaded", () => {
+            // Trigger default selection for architecture panel
+            updateTechDetail('mde');
+
+            // 1. KPI Bar Chart (MTTD/MTTR)
+            const kpiCtx = document.getElementById('kpiChart').getContext('2d');
+            new Chart(kpiCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['威脅偵測時間 (MTTD)', '威脅回應時間 (MTTR)'],
+                    datasets: [
+                        {
+                            label: '導入前 (現況)',
+                            data: [72, 48], // hours
+                            backgroundColor: '#94a3b8',
+                            borderRadius: 4
+                        },
+                        {
+                            label: '導入後預期 (115年)',
+                            data: [4, 2], // hours
+                            backgroundColor: '#0ea5e9', // Light blue/teal
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { family: "'Segoe UI', sans-serif" } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) { return context.dataset.label + ': ' + context.parsed.y + ' 小時'; }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, title: { display: true, text: '處理時數 (小時)' } }
+                    }
+                }
+            });
+
+            // 2. Budget Doughnut Chart
+            initBudgetChart();
+        });
+
+        // Budget Chart Logic & Data
+        let budgetChartInstance = null;
+        const budgetData = {
+            year1: [45, 30, 15, 10], // 114年度比例: 軟體授權, 硬體設備, 系統導入(委外), 人事培訓
+            year2: [60, 5, 25, 10]   // 115年度比例: 軟體維護, 硬體擴充, 維運優化(委外), 跨領域培訓
+        };
+
+        function initBudgetChart() {
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            budgetChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['軟體授權/訂閱費 (經常門)', '硬體設備費 (資本門)', '系統導入與維護 (經常門)', '人事培訓費 (經常門)'],
+                    datasets: [{
+                        data: budgetData.year1,
+                        backgroundColor: [
+                            '#4f46e5', // Indigo (Software)
+                            '#818cf8', // Light Indigo (Hardware)
+                            '#14b8a6', // Teal (Implementation)
+                            '#5eead4'  // Light Teal (Training)
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff',
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: { 
+                            position: 'right',
+                            labels: { 
+                                boxWidth: 12,
+                                font: { size: 11, family: "'Segoe UI', sans-serif" }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) { return context.label + ': ' + context.parsed + '%'; }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateBudgetChart() {
+            const selectedYear = document.getElementById('budgetYear').value;
+            if(budgetChartInstance) {
+                budgetChartInstance.data.datasets[0].data = budgetData[selectedYear];
+                budgetChartInstance.update();
+            }
+        }
+    </script>
+</body>
+</html>
